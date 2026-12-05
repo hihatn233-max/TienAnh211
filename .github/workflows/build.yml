@@ -1,0 +1,43 @@
+name: Build FF Hack Tipa
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Install Theos & XcodeGen
+        run: |
+          brew install xcodegen
+          git clone --recursive https://github.com/theos/theos.git $HOME/theos
+          echo "THEOS=$HOME/theos" >> $GITHUB_ENV
+          
+      - name: Build Tweak (.dylib)
+        run: |
+          cd Tweak
+          make package FINALPACKAGE=1
+          find .theos/obj -name "FFHack.dylib" -exec cp {} ../App/ \;
+          echo "{ Filter = { Bundles = ( \"com.dts.freefireth\" ); }; };" > ../App/com.dts.freefireth.plist
+          
+      - name: Build App Loader
+        run: |
+          cd App
+          xcodegen generate
+          xcodebuild -project FFHackLoader.xcodeproj -scheme FFHackLoader -sdk iphoneos -configuration Release CODE_SIGN_IDENTITY="" CODE_SIGNING_ALLOWED=NO build
+          
+          mkdir -p Payload
+          cp -r build/Release-iphoneos/FFHackLoader.app Payload/
+          
+          # Nhét ảnh, dylib và plist vào
+          cp bg.jpg Payload/FFHackLoader.app/
+          cp FFHack.dylib Payload/FFHackLoader.app/
+          cp com.dts.freefireth.plist Payload/FFHackLoader.app/
+          
+          zip -r FFHackLoader.ipa Payload
+          
+      - name: Upload IPA
+        uses: actions/upload-artifact@v3
+        with:
+          name: FFHack-Tipa
+          path: App/FFHackLoader.ipa
