@@ -1,0 +1,8 @@
+Package: com.ollie.ffhack
+Name: FFHack
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Description: Dynamic FF iOS ESP and Aim
+Maintainer: Ollie
+Author: Ollie
+Section: Tweaks
