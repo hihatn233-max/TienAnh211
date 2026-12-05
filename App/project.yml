@@ -1,0 +1,17 @@
+name: FFHackLoader
+options:
+  bundleIdPrefix: com.ollie
+  deploymentTarget:
+    iOS: "15.0"
+targets:
+  FFHackLoader:
+    type: application
+    platform: iOS
+    sources: [.]
+    settings:
+      base:
+        INFOPLIST_FILE: Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.ollie.ffhackloader
+        CODE_SIGN_ENTITLEMENTS: App.entitlements
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
