@@ -5,7 +5,7 @@ jobs:
   build:
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
       
       - name: Install Theos & XcodeGen
         run: |
@@ -29,7 +29,6 @@ jobs:
           mkdir -p Payload
           cp -r build/Release-iphoneos/FFHackLoader.app Payload/
           
-          # Nhét ảnh, dylib và plist vào
           cp bg.jpg Payload/FFHackLoader.app/
           cp FFHack.dylib Payload/FFHackLoader.app/
           cp com.dts.freefireth.plist Payload/FFHackLoader.app/
@@ -37,7 +36,7 @@ jobs:
           zip -r FFHackLoader.ipa Payload
           
       - name: Upload IPA
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: FFHack-Tipa
           path: App/FFHackLoader.ipa
